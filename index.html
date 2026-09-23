@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Shailja Sharma — GenAI & Backend Engineer</title>
+
+  <meta
+    name="description"
+    content="Shailja Sharma — Computer Science graduate and Software Engineering Intern focused on Generative AI, backend engineering, MCP, RAG and intelligent systems."
+  />
+
+  <meta name="theme-color" content="#14231f" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ink: #14231f;
+      --ink-light: #24352f;
+      --muted: #66736f;
+      --paper: #f4f1e8;
+      --card: #ebe8de;
+      --accent: #c9e86b;
+      --accent-dark: #829f39;
+      --line: #cfd0c6;
+      --white: #fffdf6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* =========================
+       NAVIGATION
+    ========================= */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 20px 6vw;
+
+      background: rgba(244, 241, 232, 0.94);
+      backdrop-filter: blur(15px);
+
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -2px;
+    }
+
+    .logo span {
+      color: var(--accent-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 10px 17px;
+
+      color: var(--white);
+      background: var(--ink);
+
+      border-radius: 30px;
+      text-decoration: none;
+
+      font-size: 12px;
+      transition: 0.25s;
+    }
+
+    .nav-button:hover {
+      transform: translateY(-2px);
+      background: var(--ink-light);
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: calc(100vh - 73px);
+
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+
+      gap: 5vw;
+      align-items: center;
+
+      padding: 80px 8vw;
+
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      color: var(--muted);
+
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+
+      border-radius: 50%;
+
+      background: #8cab42;
+
+      box-shadow: 0 0 0 5px #dfe8c2;
+    }
+
+    .hero h1 {
+      margin: 28px 0;
+
+      font-size: clamp(55px, 7vw, 105px);
+      line-height: 0.9;
+
+      letter-spacing: -0.075em;
+      font-weight: 700;
+    }
+
+    .hero h1 em {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+      color: #6c765e;
+    }
+
+    .hero-description {
+      max-width: 600px;
+
+      color: #55615d;
+
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+
+      margin-top: 35px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      padding: 15px 20px;
+
+      background: var(--ink);
+      color: var(--white);
+
+      text-decoration: none;
+
+      font-size: 13px;
+
+      transition: 0.25s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .secondary-btn {
+      text-decoration: none;
+
+      color: var(--muted);
+
+      font-size: 13px;
+
+      transition: 0.25s;
+    }
+
+    .secondary-btn:hover {
+      color: var(--ink);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 30px;
+
+      margin-top: 60px;
+
+      color: var(--muted);
+
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* =========================
+       HERO VISUAL
+    ========================= */
+
+    .hero-visual {
+      position: relative;
+
+      min-height: 510px;
+
+      overflow: hidden;
+
+      border: 1px solid #d3d1c6;
+
+      background: #e7e4d9;
+    }
+
+    .grid-background {
+      position: absolute;
+      inset: 0;
+
+      background-image:
+        linear-gradient(#d4d2c7 1px, transparent 1px),
+        linear-gradient(90deg, #d4d2c7 1px, transparent 1px);
+
+      background-size: 44px 44px;
+
+      opacity: 0.55;
+    }
+
+    .orbit {
+      position: absolute;
+
+      left: 50%;
+      top: 50%;
+
+      border: 1px solid #a9ad9f;
+      border-radius: 50%;
+    }
+
+    .orbit.one {
+      width: 430px;
+      height: 210px;
+
+      transform:
+        translate(-50%, -50%)
+        rotate(-20deg);
+    }
+
+    .orbit.two {
+      width: 260px;
+      height: 430px;
+
+      transform:
+        translate(-50%, -50%)
+        rotate(45deg);
+    }
+
+    .system-card {
+      position: absolute;
+
+      left: 50%;
+      top: 50%;
+
+      width: 280px;
+
+      padding: 24px;
+
+      transform: translate(-50%, -50%);
+
+      background: var(--ink);
+      color: var(--white);
+
+      box-shadow: 20px 20px 0 #d3d0c4;
+    }
+
+    .system-header {
+      display: flex;
+      justify-content: space-between;
+
+      color: #b9c2b8;
+
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+
+    .system-title {
+      margin: 55px 0 30px;
+
+      font-size: 36px;
+      letter-spacing: -0.07em;
+    }
+
+    .system-title span {
+      color: var(--accent);
+    }
+
+    .nodes {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nodes span {
+      flex: 1;
+      height: 7px;
+
+      background: #56635c;
+    }
+
+    .nodes span:nth-child(2),
+    .nodes span:nth-child(4) {
+      background: var(--accent);
+    }
+
+    .system-footer {
+      display: flex;
+      justify-content: space-between;
+
+      margin-top: 20px;
+
+      color: #aab5ad;
+
+      font-size: 9px;
+      letter-spacing: 0.1em;
+    }
+
+    .floating-card {
+      position: absolute;
+
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 11px 15px;
+
+      background: var(--paper);
+
+      border: 1px solid #bfc1b6;
+
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-card.one {
+      right: 8%;
+      top: 15%;
+    }
+
+    .floating-card.two {
+      left: 8%;
+      bottom: 15%;
+
+      animation-delay: 1.5s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* =========================
+       GENERAL SECTIONS
+    ========================= */
+
+    section.content-section {
+      padding: 120px 8vw;
+
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-label {
+      margin-bottom: 55px;
+
+      color: #79827e;
+
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      font-size: clamp(44px, 5vw, 70px);
+      line-height: 0.98;
+
+      letter-spacing: -0.06em;
+    }
+
+    .section-heading span {
+      color: #6c765e;
+
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+    }
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      gap: 8vw;
+    }
+
+    .large-text {
+      margin-bottom: 25px;
+
+      font-size: 25px;
+      line-height: 1.4;
+    }
+
+    .about-text {
+      color: var(--muted);
+
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .stats {
+      display: flex;
+      gap: 50px;
+
+      margin-top: 50px;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat strong {
+      font-size: 35px;
+      letter-spacing: -0.05em;
+    }
+
+    .stat span {
+      margin-top: 5px;
+
+      color: var(--muted);
+
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    /* =========================
+       EXPERIENCE
+    ========================= */
+
+    .experience-card {
+      padding: 42px;
+
+      background: var(--card);
+
+      border: 1px solid var(--line);
+    }
+
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+
+      gap: 30px;
+
+      padding-bottom: 30px;
+
+      border-bottom: 1px solid #c9c8bd;
+    }
+
+    .company-name {
+      color: #79827e;
+
+      font-size: 11px;
+      letter-spacing: 0.14em;
+    }
+
+    .experience-header h3 {
+      margin: 12px 0 5px;
+
+      font-size: 42px;
+      letter-spacing: -0.05em;
+    }
+
+    .experience-header p {
+      color: var(--muted);
+    }
+
+    .date {
+      height: fit-content;
+
+      padding: 9px 12px;
+
+      border: 1px solid #bfc1b6;
+
+      font-size: 10px;
+      letter-spacing: 0.1em;
+    }
+
+    .experience-body {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+
+      gap: 60px;
+
+      padding-top: 32px;
+    }
+
+    .experience-body ul {
+      padding-left: 18px;
+    }
+
+    .experience-body li {
+      margin-bottom: 15px;
+
+      color: #4f5b56;
+
+      line-height: 1.6;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+
+      gap: 8px;
+    }
+
+    .tech-stack span,
+    .project-tags span {
+      padding: 7px 10px;
+
+      background: var(--white);
+
+      border: 1px solid #c8c8bd;
+
+      font-size: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    /* =========================
+       SKILLS
+    ========================= */
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+
+      gap: 1px;
+
+      margin-top: 65px;
+
+      background: var(--line);
+    }
+
+    .skill-card {
+      min-height: 230px;
+
+      padding: 30px;
+
+      background: var(--paper);
+    }
+
+    .skill-icon {
+      font-size: 24px;
+      color: var(--accent-dark);
+    }
+
+    .skill-card h3 {
+      margin: 40px 0 12px;
+
+      font-size: 19px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* =========================
+       PROJECTS
+    ========================= */
+
+    .work-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+
+      gap: 40px;
+    }
+
+    .work-intro p {
+      max-width: 310px;
+
+      color: var(--muted);
+
+      line-height: 1.6;
+    }
+
+    .projects {
+      margin-top: 60px;
+
+      border-top: 1px solid var(--line);
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 70px 1fr 30px;
+
+      gap: 20px;
+
+      padding: 38px 10px;
+
+      border-bottom: 1px solid var(--line);
+
+      transition: 0.25s;
+    }
+
+    .project:hover {
+      padding-left: 20px;
+      padding-right: 20px;
+
+      background: #ebe8de;
+    }
+
+    .project.featured {
+      background: #e8eed7;
+    }
+
+    .project-number {
+      color: #879087;
+
+      font-size: 11px;
+    }
+
+    .project-type {
+      color: #7a837e;
+
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .current {
+      margin-left: 15px;
+
+      color: #708a3e;
+    }
+
+    .project h3 {
+      margin: 12px 0 8px;
+
+      font-size: 35px;
+      letter-spacing: -0.05em;
+    }
+
+    .project-description {
+      max-width: 650px;
+
+      color: var(--muted);
+
+      line-height: 1.65;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+
+      gap: 7px;
+
+      margin-top: 22px;
+    }
+
+    .project-arrow {
+      font-size: 23px;
+    }
+
+    /* =========================
+       EDUCATION
+    ========================= */
+
+    .education {
+      display: grid;
+      grid-template-columns: 1.3fr 0.5fr 1fr;
+
+      gap: 30px;
+    }
+
+    .education-year {
+      color: var(--muted);
+
+      font-size: 11px;
+    }
+
+    .education h3 {
+      margin: 12px 0 7px;
+
+      font-size: 28px;
+      letter-spacing: -0.04em;
+    }
+
+    .education p {
+      color: var(--muted);
+    }
+
+    .cgpa {
+      font-size: 72px;
+
+      letter-spacing: -0.08em;
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact {
+      padding: 150px 8vw;
+
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .contact-label {
+      color: #aeb9a6;
+
+      font-size: 11px;
+      letter-spacing: 0.14em;
+    }
+
+    .contact h2 {
+      margin: 35px 0;
+
+      font-size: clamp(55px, 8vw, 110px);
+      line-height: 0.88;
+
+      letter-spacing: -0.07em;
+    }
+
+    .contact h2 em {
+      color: var(--accent);
+
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+    }
+
+    .contact-description {
+      max-width: 510px;
+
+      color: #b4beb8;
+
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      margin-top: 45px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      padding: 14px 16px;
+
+      color: var(--white);
+
+      border: 1px solid #4a5650;
+
+      text-decoration: none;
+
+      font-size: 12px;
+
+      transition: 0.25s;
+    }
+
+    .contact-link:hover {
+      background: #273630;
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+
+      padding: 25px 8vw;
+
+      background: var(--ink);
+
+      border-top: 1px solid #3c4842;
+
+      color: #98a49d;
+
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    footer a {
+      color: #dce4dd;
+      text-decoration: none;
+    }
+
+    /* =========================
+       SCROLL REVEAL
+    ========================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 900px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+
+        padding-top: 70px;
+      }
+
+      .hero-visual {
+        min-height: 400px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-body {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .education {
+        grid-template-columns: 1fr;
+      }
+
+      .cgpa {
+        font-size: 55px;
+      }
+
+      .work-intro {
+        display: block;
+      }
+
+      .work-intro p {
+        margin-top: 25px;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .navbar {
+        padding: 17px 20px;
+      }
+
+      .hero,
+      section.content-section,
+      .contact {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .hero h1 {
+        font-size: 58px;
+      }
+
+      .hero-description {
+        font-size: 17px;
+      }
+
+      .hero-meta {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-visual {
+        min-height: 350px;
+      }
+
+      .system-card {
+        width: 225px;
+      }
+
+      .system-title {
+        font-size: 28px;
+        margin: 40px 0 22px;
+      }
+
+      section.content-section {
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-card {
+        padding: 25px;
+      }
+
+      .experience-header {
+        display: block;
+      }
+
+      .date {
+        display: inline-block;
+        margin-top: 20px;
+      }
+
+      .project {
+        grid-template-columns: 38px 1fr;
+      }
+
+      .project-arrow {
+        display: none;
+      }
+
+      .project h3 {
+        font-size: 29px;
+      }
+
+      .contact h2 {
+        font-size: 58px;
+      }
+
+      .contact-links {
+        flex-direction: column;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 10px;
+
+        padding: 22px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="navbar">
+
+  <a href="#top" class="logo">
+    SS<span>.</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <a
+    href="mailto:shailjasharma707@gmail.com"
+    class="nav-button"
+  >
+    Let's talk ↗
+  </a>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="hero" id="top">
+
+  <div>
+
+    <div class="eyebrow">
+      <span class="status-dot"></span>
+      Software Engineering Intern · GenAI / Backend
+    </div>
+
+    <h1>
+      Building intelligent<br>
+      <em>systems</em> that work.
+    </h1>
+
+    <p class="hero-description">
+      I'm Shailja Sharma, a Computer Science graduate focused on
+      Generative AI, backend engineering, and practical AI-powered
+      workflows.
+    </p>
+
+    <div class="hero-actions">
+
+      <a href="#work" class="primary-btn">
+        Explore my work →
+      </a>
+
+      <a
+        href="mailto:shailjasharma707@gmail.com"
+        class="secondary-btn"
+      >
+        Get in touch ↗
+      </a>
+
+    </div>
+
+    <div class="hero-meta">
+
+      <span>
+        ◉ Hamirpur, Himachal Pradesh
+      </span>
+
+      <span>
+        Open to software & GenAI opportunities
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- ABSTRACT AI VISUAL -->
+
+  <div class="hero-visual">
+
+    <div class="grid-background"></div>
+
+    <div class="orbit one"></div>
+    <div class="orbit two"></div>
+
+    <div class="system-card">
+
+      <div class="system-header">
+        <span>GENAI / SYSTEMS</span>
+        <span>✦</span>
+      </div>
+
+      <div class="system-title">
+        LLM<span>+</span>TOOLS
+      </div>
+
+      <div class="nodes">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="system-footer">
+        <span>prompt</span>
+        <span>→</span>
+        <span>retrieve</span>
+        <span>→</span>
+        <span>act</span>
+      </div>
+
+    </div>
+
+    <div class="floating-card one">
+      { } &nbsp; MCP
+    </div>
+
+    <div class="floating-card two">
+      ◇ &nbsp; RAG
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="content-section reveal" id="about">
+
+  <div class="section-label">
+    01 / ABOUT
+  </div>
+
+  <div class="about-grid">
+
+    <h2 class="section-heading">
+      Curious by nature.<br>
+      <span>Practical by design.</span>
+    </h2>
+
+    <div>
+
+      <p class="large-text">
+        I work at the intersection of backend engineering and
+        Generative AI, turning language-model capabilities into
+        useful, tool-driven experiences.
+      </p>
+
+      <p class="about-text">
+        At the National Institute of Urban Affairs, I contribute to
+        a GenAI-powered UPYOG voice bot for urban governance.
+        My work spans conversational workflows, model evaluation,
+        MCP integration, API debugging, RAG, embeddings, vector
+        search, and backend engineering.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong>7.60</strong>
+          <span>CGPA</span>
+        </div>
+
+        <div class="stat">
+          <strong>2025</strong>
+          <span>B.E. CSE</span>
+        </div>
+
+        <div class="stat">
+          <strong>2026</strong>
+          <span>GenAI Internship</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     EXPERIENCE
+========================= -->
+
+<section class="content-section reveal" id="experience">
+
+  <div class="section-label">
+    02 / EXPERIENCE
+  </div>
+
+  <div class="experience-card">
+
+    <div class="experience-header">
+
+      <div>
+
+        <div class="company-name">
+          NATIONAL INSTITUTE OF URBAN AFFAIRS
+        </div>
+
+        <h3>
+          Software Engineering Intern
+        </h3>
+
+        <p>
+          GenAI / Backend · New Delhi, India
+        </p>
+
+      </div>
+
+      <div class="date">
+        2026 — PRESENT
+      </div>
+
+    </div>
+
+
+    <div class="experience-body">
+
+      <ul>
+
+        <li>
+          Contributing to a GenAI-powered voice bot for UPYOG,
+          enabling natural-language interaction with
+          urban-governance services.
+        </li>
+
+        <li>
+          Working with LLMs, prompt engineering, conversational
+          workflows, context handling, tool calling, and model
+          evaluation.
+        </li>
+
+        <li>
+          Integrated UPYOG MCP with backend APIs and GitBook MCP
+          for documentation knowledge retrieval.
+        </li>
+
+        <li>
+          Contributing to backend/API integration, debugging,
+          testing, and end-to-end workflow optimization.
+        </li>
+
+        <li>
+          Working with RAG, embeddings, vector databases, and
+          Agentic AI concepts while evaluating token usage and
+          response reliability.
+        </li>
+
+      </ul>
+
+
+      <div class="tech-stack">
+
+        <span>Python</span>
+        <span>LLMs</span>
+        <span>MCP</span>
+        <span>RAG</span>
+        <span>PostgreSQL</span>
+        <span>Docker</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section class="content-section reveal">
+
+  <div class="section-label">
+    03 / CAPABILITIES
+  </div>
+
+  <h2 class="section-heading">
+    Tools I use to turn<br>
+    <span>ideas into systems.</span>
+  </h2>
+
+
+  <div class="skill-grid">
+
+    <div class="skill-card">
+
+      <div class="skill-icon">◉</div>
+
+      <h3>
+        Generative AI
+      </h3>
+
+      <p>
+        LLMs · Prompt Engineering · RAG · Agentic AI · MCP ·
+        Tool Calling
+      </p>
+
+    </div>
+
+
+    <div class="skill-card">
+
+      <div class="skill-icon">⌘</div>
+
+      <h3>
+        Backend Engineering
+      </h3>
+
+      <p>
+        Python · Java · Spring Boot · REST APIs · API Integration
+      </p>
+
+    </div>
+
+
+    <div class="skill-card">
+
+      <div class="skill-icon">◇</div>
+
+      <h3>
+        Data & Retrieval
+      </h3>
+
+      <p>
+        PostgreSQL · Qdrant · Embeddings · Vector Databases · SQL
+      </p>
+
+    </div>
+
+
+    <div class="skill-card">
+
+      <div class="skill-icon">▣</div>
+
+      <h3>
+        Engineering Tools
+      </h3>
+
+      <p>
+        Git · Docker · Postman · Maven · VS Code · IntelliJ IDEA
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     PROJECTS
+========================= -->
+
+<section class="content-section reveal" id="work">
+
+  <div class="section-label">
+    04 / SELECTED WORK
+  </div>
+
+  <div class="work-intro">
+
+    <h2 class="section-heading">
+      Things I've<br>
+      <span>built.</span>
+    </h2>
+
+    <p>
+      Backend systems and GenAI workflows grounded in real
+      engineering problems.
+    </p>
+
+  </div>
+
+
+  <div class="projects">
+
+
+    <!-- PROJECT 1 -->
+
+    <article class="project featured">
+
+      <div class="project-number">
+        01
+      </div>
+
+      <div>
+
+        <div class="project-type">
+          GenAI · Backend · Voice
+
+          <span class="current">
+            CURRENT
+          </span>
+        </div>
+
+        <h3>
+          UPYOG Voice Bot
+        </h3>
+
+        <p class="project-description">
+          A natural-language voice interface for urban-governance
+          services, connecting LLM workflows with transactional
+          tools and documentation retrieval.
+        </p>
+
+        <div class="project-tags">
+
+          <span>LLMs</span>
+          <span>MCP</span>
+          <span>RAG</span>
+          <span>Tool Calling</span>
+
+        </div>
+
+      </div>
+
+      <div class="project-arrow">
+        ↗
+      </div>
+
+    </article>
+
+
+    <!-- PROJECT 2 -->
+
+    <article class="project">
+
+      <div class="project-number">
+        02
+      </div>
+
+      <div>
+
+        <div class="project-type">
+          Backend Engineering
+        </div>
+
+        <h3>
+          Job Portal System
+        </h3>
+
+        <p class="project-description">
+          REST API backend for job postings and user operations
+          with MVC architecture, CRUD workflows, authentication,
+          and PostgreSQL persistence.
+        </p>
+
+        <div class="project-tags">
+
+          <span>Spring Boot</span>
+          <span>JPA</span>
+          <span>PostgreSQL</span>
+          <span>Spring Security</span>
+
+        </div>
+
+      </div>
+
+      <div class="project-arrow">
+        ↗
+      </div>
+
+    </article>
+
+
+    <!-- PROJECT 3 -->
+
+    <article class="project">
+
+      <div class="project-number">
+        03
+      </div>
+
+      <div>
+
+        <div class="project-type">
+          Backend Engineering
+        </div>
+
+        <h3>
+          E-Commerce Platform
+        </h3>
+
+        <p class="project-description">
+          REST API backend covering products, customer orders,
+          inventory management, DTO-based data transfer, and
+          automated inventory updates.
+        </p>
+
+        <div class="project-tags">
+
+          <span>Spring Boot</span>
+          <span>JPA</span>
+          <span>PostgreSQL</span>
+          <span>DTOs</span>
+
+        </div>
+
+      </div>
+
+      <div class="project-arrow">
+        ↗
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     EDUCATION
+========================= -->
+
+<section class="content-section reveal">
+
+  <div class="section-label">
+    05 / EDUCATION
+  </div>
+
+  <div class="education">
+
+    <div>
+
+      <div class="education-year">
+        2025
+      </div>
+
+      <h3>
+        Chandigarh University
+      </h3>
+
+      <p>
+        Bachelor of Engineering in Computer Science &
+        Engineering
+      </p>
+
+    </div>
+
+
+    <div class="cgpa">
+      7.60
+    </div>
+
+
+    <div>
+
+      <p>
+        <strong>Class XII</strong>
+        · CBSE · 94.8% · 2021
+      </p>
+
+      <br>
+
+      <p>
+        <strong>Class X</strong>
+        · CBSE · 82.3% · 2019
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section class="contact reveal" id="contact">
+
+  <div class="contact-label">
+    06 / CONTACT
+  </div>
+
+  <h2>
+    Let's build something<br>
+    <em>useful.</em>
+  </h2>
+
+  <p class="contact-description">
+    Whether it's a backend system, an AI workflow, or a new idea
+    worth exploring, I'd love to connect.
+  </p>
+
+
+  <div class="contact-links">
+
+    <a
+      href="mailto:shailjasharma707@gmail.com"
+      class="contact-link"
+    >
+      ✉
+      shailjasharma707@gmail.com
+      ↗
+    </a>
+
+
+    <a
+      href="https://www.linkedin.com/in/shailja-sharma-9a3213285/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="contact-link"
+    >
+      in
+      LinkedIn
+      ↗
+    </a>
+
+
+    <!-- Replace with your actual GitHub -->
+    <a
+      href="https://github.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="contact-link"
+    >
+      GH
+      GitHub
+      ↗
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  <span>
+    © 2026 Shailja Sharma
+  </span>
+
+  <span>
+    Computer Science · GenAI · Backend
+  </span>
+
+  <a href="#top">
+    Back to top ↑
+  </a>
+
+</footer>
+
+
+<script>
+
+  /* =========================
+     SCROLL REVEAL ANIMATION
+  ========================= */
+
+  const revealElements =
+    document.querySelectorAll(".reveal");
+
+  const observer =
+    new IntersectionObserver(
+      (entries) => {
+
+        entries.forEach((entry) => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+
+  revealElements.forEach((element) => {
+    observer.observe(element);
+  });
+
+
+  /* =========================
+     MOUSE PARALLAX HERO
+  ========================= */
+
+  const heroVisual =
+    document.querySelector(".hero-visual");
+
+  const systemCard =
+    document.querySelector(".system-card");
+
+
+  if (heroVisual && systemCard) {
+
+    heroVisual.addEventListener(
+      "mousemove",
+      (event) => {
+
+        const rect =
+          heroVisual.getBoundingClientRect();
+
+        const x =
+          (event.clientX - rect.left) /
+          rect.width -
+          0.5;
+
+        const y =
+          (event.clientY - rect.top) /
+          rect.height -
+          0.5;
+
+        systemCard.style.transform =
+          `translate(
+            calc(-50% + ${x * 12}px),
+            calc(-50% + ${y * 12}px)
+          )`;
+
+      }
+    );
+
+
+    heroVisual.addEventListener(
+      "mouseleave",
+      () => {
+
+        systemCard.style.transform =
+          "translate(-50%, -50%)";
+
+      }
+    );
+
+  }
+
+</script>
+
+</body>
+</html>
